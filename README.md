@@ -1,25 +1,15 @@
 # Automated project manager
 
-A full project cycle that works as an automated project manager. An AI assistant attaches to the project. The project is a 60-second forum: people fill out what they are doing. That record can be pushed to discovery, where workers are sourced from the work that was written.
+The assistant sits on a project. The project is a one-minute forum: you write what you're doing, and it closes when you submit or when the minute is up. "go to my user" leaves the forum and opens your page. Work text stays on the project, gets a one-line plan from whatever model is attached, then gets matched to people whose finished work shares those words. `LocalPlan` stands in. No key and no network call.
 
-Part of [Little Works](https://little-works.com). This repository is a small sample of that product. It is not the production service.
+[Little Works](https://little-works.com). This is not the live assistant.
 
-## Run the sample
-
-Node.js 22 or newer. From this directory:
+Node 22+:
 
 ```
 npm run demo
 ```
 
-No install. The demo uses the names Alex, Jordan, and Sam and made-up finished work. No model key is read.
+The first line routes to the user surface. "paint the porch rail" stays on the project, closes as submitted at 20 seconds and as time at 90, and matches Alex.
 
-You should see “go to my user” routed to the user surface; “paint the porch rail” kept on the project, closed as submitted when 20 seconds have passed, and closed as time when 90 seconds have passed; Alex matched.
-
-## Files
-
-- `src/intent.ts` — a typed line routes to the user surface, to discovery, or stays on the project.
-- `src/forum.ts` — the clock closes on submit, or at 60 seconds.
-- `src/sourcing.ts` — score the written work against the sample list.
-- `src/assistant.ts` — a move command stops before the forum closes. Project work closes the forum, asks a `Model` for a one-line plan, then sources workers. `LocalPlan` stands in for an attached model.
-- `src/demo.ts` — runs a command, a submitted forum, and a forum that hits the minute.
+`src/intent.ts` classifies the line. `src/forum.ts` is the clock. `src/sourcing.ts` scores the sample list. `src/assistant.ts` runs them in that order. `src/demo.ts` is the three passes.
