@@ -1,0 +1,8 @@
+{
+  "name": "automated-project-manager",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node --experimental-strip-types src/demo.ts"
+  }
+}
